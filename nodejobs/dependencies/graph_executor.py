@@ -51,7 +51,7 @@ def _resolve_class_from_nodes(class_name: str):
 
 
 def _auto_context_from_graph(
-    graph: Dict[str, Any], ctx: Dict[str, Any]
+    graph: Dict[str, Any], ctx: Dict[str, Any], class_resolver=None
 ) -> Dict[str, Any]:
     names = _collect_graph_class_names(graph)
     if not names:
@@ -62,6 +62,8 @@ def _auto_context_from_graph(
         if name in ctx:
             continue
         cls = _resolve_class_from_nodes(name)
+        if cls is None and class_resolver is not None:
+            cls = class_resolver(name)
         if cls is None:
             missing.append(name)
         else:
@@ -687,7 +689,9 @@ class GraphExecutionNode(FieldSet):
         if ctx is None:
             ctx = {}
         ctx = dict(ctx)
-        ctx.update(_auto_context_from_graph(graph, ctx))
+        ctx.update(_auto_context_from_graph(
+            graph, ctx, getattr(self, "class_resolver", None),
+        ))
 
         prev_cwd = os.getcwd()
         os.chdir(run_root)
