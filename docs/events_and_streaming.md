@@ -1,6 +1,10 @@
 # Events & Streaming Guide
 
 This guide explains how to log, read, search, and stream structured events using the nodejobs events stack. It pulls directly from `nodejobs/events/ndjson_events.py`, `watcher.py`, and `events_tests.py`, so you can trust the examples to match current behavior. Use it when you need durable NDJSON event logs with incremental readers and watchers.
+For a Unity component consuming NodeMCP-peeked events, see
+[ProcessingGraph's Events Overview](../../ProcessingGraph/docs/EventsOverview.md):
+nodejobs describes the `EventData` wrapper; that guide distinguishes the raw
+`stream_events` wrapper from content-only UI `telemetry.events`.
 
 ## 1. Components Overview
 
